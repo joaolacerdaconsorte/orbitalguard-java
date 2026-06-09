@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "OrbitalGuard API - Java Advanced (GS FIAP 2026/1)",
+    "description": "Coleção de testes da API REST do OrbitalGuard. Faça o Login primeiro: o token JWT é salvo automaticamente na variável {{token}} e usado nas demais requisições.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "regiaoId", "value": "" },
+    { "key": "alertaId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('token', json.token);",
+                  "pm.test('login ok', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Register (novo usuario)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"novo.user\",\n  \"password\": \"senha123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regioes",
+      "item": [
+        {
+          "name": "Listar regioes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.content && json.content.length) { pm.collectionVariables.set('regiaoId', json.content[0].id); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/regioes?page=0&size=20&sort=nome,asc", "host": ["{{baseUrl}}"], "path": ["api", "regioes"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }, { "key": "sort", "value": "nome,asc" }] }
+          }
+        },
+        {
+          "name": "Criar regiao",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Litoral Norte\",\n  \"estado\": \"SP\",\n  \"bioma\": \"MATA_ATLANTICA\",\n  \"areaKm2\": 8500.0,\n  \"latitude\": -23.4,\n  \"longitude\": -45.07\n}" },
+            "url": { "raw": "{{baseUrl}}/api/regioes", "host": ["{{baseUrl}}"], "path": ["api", "regioes"] }
+          }
+        },
+        {
+          "name": "Buscar regiao por id",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/regioes/{{regiaoId}}", "host": ["{{baseUrl}}"], "path": ["api", "regioes", "{{regiaoId}}"] }
+          }
+        },
+        {
+          "name": "Alertas da regiao",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/regioes/{{regiaoId}}/alertas", "host": ["{{baseUrl}}"], "path": ["api", "regioes", "{{regiaoId}}", "alertas"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alertas",
+      "item": [
+        {
+          "name": "Listar alertas (filtro nivel CRITICO)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/alertas?nivel=CRITICO", "host": ["{{baseUrl}}"], "path": ["api", "alertas"], "query": [{ "key": "nivel", "value": "CRITICO" }] }
+          }
+        },
+        {
+          "name": "Criar alerta CLIMATICO",
+          "event": [
+            {
+              "listen": "test",
+              "script": { "exec": ["var json = pm.response.json(); pm.collectionVariables.set('alertaId', json.id);"], "type": "text/javascript" }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"categoria\": \"CLIMATICO\",\n  \"tipo\": \"TEMPESTADE\",\n  \"nivel\": \"ALTO\",\n  \"descricao\": \"Chuva forte prevista\",\n  \"regiaoId\": \"{{regiaoId}}\",\n  \"temperaturaC\": 26.5,\n  \"umidadePerc\": 90.0\n}" },
+            "url": { "raw": "{{baseUrl}}/api/alertas", "host": ["{{baseUrl}}"], "path": ["api", "alertas"] }
+          }
+        },
+        {
+          "name": "Criar alerta DESASTRE",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"categoria\": \"DESASTRE\",\n  \"tipo\": \"ENCHENTE\",\n  \"nivel\": \"CRITICO\",\n  \"descricao\": \"Enchente em curso\",\n  \"regiaoId\": \"{{regiaoId}}\",\n  \"areaAfetadaKm2\": 80.0,\n  \"populacaoEstimada\": 12000\n}" },
+            "url": { "raw": "{{baseUrl}}/api/alertas", "host": ["{{baseUrl}}"], "path": ["api", "alertas"] }
+          }
+        },
+        {
+          "name": "Atualizar alerta",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"categoria\": \"CLIMATICO\",\n  \"tipo\": \"TEMPESTADE\",\n  \"nivel\": \"MEDIO\",\n  \"descricao\": \"Atualizado\",\n  \"regiaoId\": \"{{regiaoId}}\",\n  \"temperaturaC\": 24.0,\n  \"umidadePerc\": 80.0\n}" },
+            "url": { "raw": "{{baseUrl}}/api/alertas/{{alertaId}}", "host": ["{{baseUrl}}"], "path": ["api", "alertas", "{{alertaId}}"] }
+          }
+        },
+        {
+          "name": "Desativar alerta (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/alertas/{{alertaId}}/desativar", "host": ["{{baseUrl}}"], "path": ["api", "alertas", "{{alertaId}}", "desativar"] }
+          }
+        },
+        {
+          "name": "Remover alerta",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/alertas/{{alertaId}}", "host": ["{{baseUrl}}"], "path": ["api", "alertas", "{{alertaId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Satelites / Sensores / Usuarios / Notificacoes",
+      "item": [
+        {
+          "name": "Listar satelites",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/satelites", "host": ["{{baseUrl}}"], "path": ["api", "satelites"] }
+          }
+        },
+        {
+          "name": "Listar sensores",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/sensores", "host": ["{{baseUrl}}"], "path": ["api", "sensores"] }
+          }
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/usuarios", "host": ["{{baseUrl}}"], "path": ["api", "usuarios"] }
+          }
+        },
+        {
+          "name": "Listar notificacoes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/notificacoes", "host": ["{{baseUrl}}"], "path": ["api", "notificacoes"] }
+          }
+        }
+      ]
+    }
+  ]
+}

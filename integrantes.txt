@@ -1,0 +1,11 @@
+GRUPO: OrbitalGuard
+TURMA: 2TDSPW
+DISCIPLINA: Java Advanced
+
+INTEGRANTES:
+- RM: 565565 | Nome: João Vitor Lacerda          | Turma: 2TDSPW
+- RM: 565403 | Nome: Kauan Vieira de Lima         | Turma: 2TDSPW
+- RM: 564969 | Nome: Murillo Fernandes Carapia    | Turma: 2TDSPW
+
+PROJETO: OrbitalGuard — Plataforma de monitoramento climático e prevenção
+de desastres via satélite (Global Solution FIAP 2026/1 — Economia Espacial).
