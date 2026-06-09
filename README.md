@@ -4,7 +4,7 @@
 Tema: Economia Espacial
 Turma: 2TDSPW
 
-Repositório público: `[INSERIR LINK DO REPOSITÓRIO GITHUB]`
+Repositório público: https://github.com/joaolacerdaconsorte/orbitalguard-java
 
 ## Equipe
 
@@ -230,7 +230,7 @@ Validações testadas: 401 sem token, 400 em payload inválido, 404 em id inexis
 
 ## Links da entrega
 
-- **Repositório GitHub:** `[INSERIR LINK DO REPOSITÓRIO GITHUB]`
+- **Repositório GitHub:** https://github.com/joaolacerdaconsorte/orbitalguard-java
 - **Deploy (URL pública):** `[INSERIR LINK DO DEPLOY]`
 - **Documentação Swagger (deploy):** `[INSERIR LINK DO DEPLOY]/swagger-ui.html`
 - **Vídeo de apresentação (até 10 min):** `[INSERIR LINK DO VÍDEO YOUTUBE]`
