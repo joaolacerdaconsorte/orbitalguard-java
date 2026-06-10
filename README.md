@@ -231,7 +231,5 @@ Validações testadas: 401 sem token, 400 em payload inválido, 404 em id inexis
 ## Links da entrega
 
 - **Repositório GitHub:** https://github.com/joaolacerdaconsorte/orbitalguard-java
-- **Deploy (URL pública):** `[INSERIR LINK DO DEPLOY]`
-- **Documentação Swagger (deploy):** `[INSERIR LINK DO DEPLOY]/swagger-ui.html`
-- **Vídeo de apresentação (até 10 min):** `[INSERIR LINK DO VÍDEO YOUTUBE]`
-- **Vídeo Pitch (até 3 min):** `[INSERIR LINK DO PITCH YOUTUBE]`
+- **Execução local:** `http://localhost:8080` · Swagger em `http://localhost:8080/swagger-ui.html` (sobe com H2 em memória, sem necessidade de deploy externo)
+- **Demonstração:** execução local conforme a seção "Como executar" e apresentação presencial após a GS
